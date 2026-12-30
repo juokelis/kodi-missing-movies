@@ -51,12 +51,12 @@ def _listdir(path):
 
 
 def walk(path, filter_dir=lambda *args: True):
-    assert not isinstance(path, str)
+    assert isinstance(path, str)
     return _walk(path, '', filter_dir)
 
 
 def listdir(path):
-    assert not isinstance(path, str)
+    assert isinstance(path, str)
     if not path.endswith('/'):
         path += '/'
 
@@ -93,7 +93,6 @@ def join(base_path, *paths):
     Join VFS paths. Uses / as separator if base_path is an url. otherwise os.sep
     """
     assert isinstance(base_path, str)
-    assert base_path != ""
     result = base_path
 
     for path in paths:
